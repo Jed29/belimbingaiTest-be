@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: bank-saving-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bank-saving-db
+          property: connectionString
+
+databases:
+  - name: bank-saving-db
+    plan: free
