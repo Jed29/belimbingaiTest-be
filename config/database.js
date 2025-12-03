@@ -1,7 +1,6 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// Production database configuration
 const pool = new Pool(
   process.env.DATABASE_URL 
     ? {
@@ -24,11 +23,9 @@ const pool = new Pool(
 );
 
 pool.on('connect', () => {
-  console.log('Connected to PostgreSQL database');
 });
 
 pool.on('error', (err) => {
-  console.error('Database connection error:', err);
 });
 
 module.exports = pool;
